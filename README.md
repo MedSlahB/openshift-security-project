@@ -17,7 +17,7 @@ Application code and deployment manifests: https://github.com/MedSlahB/app
 
 ## Status
 
-`recovered/` holds configuration exported from the lab cluster on 26 December 2026 (OpenShift 4.19.3). `scenarios/` holds study scenarios. Unless noted, files have not been re-tested.
+`recovered/` holds configuration exported from the lab cluster (OpenShift 4.19.3). `scenarios/` holds study scenarios. Unless noted, files have not been re-tested.
 
 | Area | Evidence |
 |---|---|
