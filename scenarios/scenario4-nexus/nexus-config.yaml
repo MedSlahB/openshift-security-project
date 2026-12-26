@@ -22,7 +22,7 @@ metadata:
 type: Opaque
 stringData:
   username: admin
-  password: changeme
+  password: REPLACE_BEFORE_APPLYING
 
 ---
 apiVersion: tekton.dev/v1beta1

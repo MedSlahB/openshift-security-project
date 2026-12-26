@@ -1,0 +1,36 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: git-clone
+  namespace: cicd-demo
+spec:
+  params:
+  - name: repo-url
+    type: string
+  - default: master
+    name: revision
+    type: string
+  steps:
+  - computeResources: {}
+    image: alpine/git
+    name: clone
+    script: '#!/bin/sh
+
+      set -e
+
+
+      echo "Cleaning workspace..."
+
+      rm -rf ./* .git || true
+
+
+      echo "Cloning repository into workspace root..."
+
+      git clone $(params.repo-url) .
+
+      git checkout $(params.revision)
+
+      '
+    workingDir: /workspace/source
+  workspaces:
+  - name: source

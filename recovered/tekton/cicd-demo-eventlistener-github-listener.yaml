@@ -1,0 +1,15 @@
+apiVersion: triggers.tekton.dev/v1beta1
+kind: EventListener
+metadata:
+  name: github-listener
+  namespace: cicd-demo
+spec:
+  namespaceSelector: {}
+  resources: {}
+  serviceAccountName: tekton-triggers-sa
+  triggers:
+  - bindings:
+    - kind: TriggerBinding
+      ref: github-binding
+    template:
+      ref: github-template

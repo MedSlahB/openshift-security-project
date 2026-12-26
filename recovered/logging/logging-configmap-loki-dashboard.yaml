@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  my-loki-dashboard.json: "{\n  \"dashboard\": {\n    \"id\": null,\n    \"title\": \"Loki Logs Dashboard\",\n    \"panels\": [\n      {\n        \"type\": \"logs\",\n        \"title\": \"Promtail Logs\",\n        \"targets\": [\n          {\n            \"expr\": \"{job=\\\"promtail\\\"}\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+kind: ConfigMap
+metadata:
+  labels:
+    grafana_dashboard: '1'
+  name: loki-dashboard
+  namespace: logging

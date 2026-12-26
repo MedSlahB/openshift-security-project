@@ -8,7 +8,7 @@ spec:
   params:
   - name: git-url
     type: string
-    default: https://github.com/yourusername/openshift-security-project.git
+    default: https://github.com/MedSlahB/openshift-security-project.git
   - name: git-revision
     type: string
     default: main

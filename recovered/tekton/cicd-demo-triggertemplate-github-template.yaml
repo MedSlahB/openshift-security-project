@@ -1,0 +1,29 @@
+apiVersion: triggers.tekton.dev/v1beta1
+kind: TriggerTemplate
+metadata:
+  name: github-template
+  namespace: cicd-demo
+spec:
+  params:
+  - name: git-repo-url
+  - name: git-revision
+  resourcetemplates:
+  - apiVersion: tekton.dev/v1
+    kind: PipelineRun
+    metadata:
+      generateName: run-ci-cd-
+    spec:
+      params:
+      - name: repo-url
+        value: $(tt.params.git-repo-url)
+      - name: revision
+        value: $(tt.params.git-revision)
+      - name: image
+        value: image-registry.openshift-image-registry.svc:5000/cicd-demo/basic-tekton-app:v2.0.0
+      pipelineRef:
+        name: full-ci-cd
+      serviceAccountName: pipeline
+      workspaces:
+      - name: shared
+        persistentVolumeClaim:
+          claimName: app-source-pvc

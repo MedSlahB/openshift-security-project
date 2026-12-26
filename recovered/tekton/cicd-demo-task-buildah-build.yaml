@@ -1,0 +1,39 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: buildah-build
+  namespace: cicd-demo
+spec:
+  params:
+  - name: IMAGE
+    type: string
+  steps:
+  - computeResources: {}
+    image: quay.io/buildah/stable:latest
+    name: build-and-push
+    script: '#!/bin/bash
+
+      set -e
+
+
+      echo "Building image..."
+
+      buildah bud --tls-verify=false --format=docker --layers -f ./Dockerfile -t $(params.IMAGE) .
+
+
+      echo "Pushing image..."
+
+      buildah push --tls-verify=false $(params.IMAGE)
+
+      '
+    securityContext:
+      privileged: true
+    volumeMounts:
+    - mountPath: /var/lib/containers
+      name: varlibcontainers
+    workingDir: $(workspaces.source.path)
+  volumes:
+  - emptyDir: {}
+    name: varlibcontainers
+  workspaces:
+  - name: source

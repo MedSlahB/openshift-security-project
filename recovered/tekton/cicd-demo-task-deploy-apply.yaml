@@ -1,0 +1,18 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: deploy-apply
+  namespace: cicd-demo
+spec:
+  params:
+  - name: manifest-dir
+    type: string
+  steps:
+  - computeResources: {}
+    image: quay.io/openshift/origin-cli:latest
+    name: apply
+    script: 'oc apply -f /workspace/source/$(params.manifest-dir)
+
+      '
+  workspaces:
+  - name: source

@@ -1,0 +1,24 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: kaniko-build
+  namespace: cicd-demo
+spec:
+  params:
+  - name: IMAGE
+    type: string
+  steps:
+  - args:
+    - --dockerfile=/workspace/source/Dockerfile
+    - --context=/workspace/source
+    - --destination=$(params.IMAGE)
+    - --insecure
+    - --skip-tls-verify
+    computeResources: {}
+    env:
+    - name: DOCKER_CONFIG
+      value: /tekton/home/.docker/
+    image: gcr.io/kaniko-project/executor:latest
+    name: build
+  workspaces:
+  - name: source

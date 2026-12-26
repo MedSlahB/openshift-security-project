@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: system:openshift:scc:anyuid
+  namespace: cicd-demo
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:openshift:scc:anyuid
+subjects:
+- kind: ServiceAccount
+  name: node-builder
+  namespace: cicd-demo
+- kind: ServiceAccount
+  name: kaniko-sa
+  namespace: cicd-demo
+- kind: ServiceAccount
+  name: tekton-triggers-sa
+  namespace: cicd-demo

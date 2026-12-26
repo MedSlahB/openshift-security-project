@@ -1,0 +1,7 @@
+apiVersion: v1
+data:
+  loki-dashboard.json: "{\n  \"id\": null,\n  \"title\": \"Loki Logs\",\n  \"tags\": [\"loki\",\"logs\"],\n  \"timezone\": \"browser\",\n  \"schemaVersion\": 36,\n  \"version\": 0,\n  \"panels\": [\n    {\n      \"type\": \"logs\",\n      \"title\": \"All Logs\",\n      \"gridPos\": {\"x\":0,\"y\":0,\"w\":24,\"h\":12},\n      \"datasource\": \"Loki\",\n      \"targets\": [\n        {\n          \"expr\": \"{job=\\\"varlogs\\\"}\",\n          \"refId\": \"A\"\n        }\n      ],\n      \"options\": {\n        \"showLabels\": true,\n        \"showTime\": true,\n        \"wrapLogMessages\": false\n      }\n    }\n  ]\n}\n"
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: logging

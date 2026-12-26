@@ -1,107 +1,59 @@
-# OpenShift DevSecOps Platform
+# OpenShift DevSecOps Lab
 
-A hands-on DevSecOps lab focused on securing, automating, and observing application deployments on OpenShift using Kubernetes-native tooling.
+Final-year engineering project: securing and automating application delivery on a local OpenShift cluster (CodeReady Containers). It is an educational lab, not a production or high-availability setup.
 
-## Overview
+## Delivery flow
 
-This project brings together containerization, CI/CD, GitOps, platform security, identity management, monitoring, and centralized logging in a local OpenShift environment based on CodeReady Containers (CRC).
-
-The objective was to build and validate an end-to-end application delivery workflow while applying security controls throughout the platform and deployment lifecycle.
-
-## Architecture
-
-```text
-Developer
-   |
-   v
-Git Repository
-   |
-   +----------------------+----------------+
-   |                      |                |
-   v                      v                v
-Tekton CI/CD           ArgoCD          Keycloak
-   |                      |                |
-   +----------+-----------+                +--> SSO / Identity
-              |
-              v
-          OpenShift / Kubernetes
-              |
-       Application Workloads
-              |
-     +--------+---------+---------+
-     |                  |         |
- Prometheus           Loki    NetworkPolicy
-     |                  |
-  Grafana           Promtail
-     |
- Alertmanager
+```mermaid
+flowchart LR
+  A[app repository] --> B[Tekton: clone]
+  B --> C[Buildah: build and push]
+  C --> D[Update Git manifest]
+  D --> E[Argo CD sync]
+  E --> F[OpenShift]
 ```
 
-## Technologies
+Application code and deployment manifests: https://github.com/MedSlahB/app
 
-- **Platform:** OpenShift, Kubernetes, CodeReady Containers (CRC)
-- **Containers:** Docker
-- **CI/CD:** Tekton
-- **GitOps:** ArgoCD
-- **Security:** RBAC, SCC, NetworkPolicy, secrets, Keycloak
-- **Observability:** Prometheus, Grafana, Loki, Promtail, Alertmanager
-- **Application delivery:** Kubernetes/OpenShift manifests and Helm
+## Status
 
-## What is demonstrated
+`recovered/` holds configuration exported from the lab cluster on 26 December 2026 (OpenShift 4.19.3). `scenarios/` holds study scenarios. Unless noted, files have not been re-tested.
 
-### Platform and containerization
+| Area | Evidence |
+|---|---|
+| Tekton pipeline | Recovered. The cluster recorded successful runs |
+| Argo CD | Recovered. Application last reported Synced and Healthy |
+| RBAC, SCC bindings, network policies | Recovered. Enforcement not re-tested |
+| Keycloak with PostgreSQL | Recovered deployment. Single Sign-On not demonstrated |
+| Loki, Promtail, Grafana | Recovered configuration |
+| SonarQube, Nexus, Linkerd, ServiceMonitor | Scenario manifests only, not verified |
 
-- Deployment and management of containerized workloads on OpenShift.
-- Kubernetes/OpenShift manifests for application and platform components.
-- Persistent storage using PVCs where required.
+## Secrets
 
-### CI/CD
+No passwords belong in this repository. Before applying the Keycloak scenario:
 
-- Tekton pipelines for automated application delivery.
-- Pipeline triggers and reusable pipeline components.
-- Integration of quality and security-oriented checks into the delivery workflow.
+```bash
+oc create secret generic keycloak-db-secret -n security-tools --from-literal=password='<choose>'
+oc create secret generic keycloak-admin-secret -n security-tools --from-literal=password='<choose>'
+```
 
-### GitOps
+For `recovered/keycloak`:
 
-- ArgoCD-based application synchronization.
-- Declarative deployment configuration stored in Git.
-- Separation between application source and deployment configuration.
+```bash
+oc create secret generic keycloak-credentials -n keycloak \
+  --from-literal=keycloak-admin-password='<choose>' \
+  --from-literal=kc-db-password='<db-password>' \
+  --from-literal=postgresql-password='<db-password>'
+```
 
-### Platform security
+Set user passwords for the demo realm in the Keycloak console. `application/vulnerable-app` contains deliberately weak logins for security testing: never expose it.
 
-- RBAC roles, role bindings, and service accounts.
-- OpenShift Security Context Constraints (SCC).
-- Network policies to control workload communication.
-- Secret management through Kubernetes/OpenShift resources.
-- Keycloak integration for centralized identity, authentication, authorization, and SSO.
+## Known limitations
 
-### Observability
-
-- Prometheus metrics collection.
-- Grafana dashboards.
-- Loki-based log aggregation.
-- Promtail log collection.
-- Alertmanager for alert handling.
-
-## Repository structure
-
-The repository contains Kubernetes/OpenShift manifests, Tekton resources, GitOps configuration, security policies, monitoring/logging components, and supporting configuration used to build the lab environment.
-
-## Environment
-
-The platform was developed and tested locally using **CodeReady Containers (CRC)** rather than a production OpenShift cluster. Resource constraints of the local environment were considered during deployment and troubleshooting.
-
-## Scope and limitations
-
-This is a personal hands-on lab / portfolio project. It is intended to demonstrate practical understanding of OpenShift, Kubernetes, DevSecOps, CI/CD, GitOps, security, and observability concepts.
-
-It should not be interpreted as a production reference architecture. Components were tested within the constraints of a local development environment.
-
-## Key learning outcomes
-
-- Securing containerized workloads with Kubernetes/OpenShift security controls.
-- Building CI/CD workflows with Tekton.
-- Applying GitOps principles with ArgoCD.
-- Integrating centralized identity with Keycloak.
-- Implementing monitoring, logging, and alerting for a container platform.
-- Troubleshooting platform and resource constraints in a local OpenShift environment.
+- The build task runs privileged and skips TLS verification.
+- The recovered pipeline reuses one image tag.
+- The GitHub trigger does not verify a webhook secret.
+- Grafana allows anonymous users with the Admin role.
+- The DNS network policy allows only port 53; OpenShift DNS pods typically need 5353.
+- Some scenarios use `ClusterTask`, removed from recent OpenShift Pipelines releases.
+- The recovered files do not include the pipeline service account, storage claim or Helm chart (the chart is in the app repository).

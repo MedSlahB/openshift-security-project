@@ -1,0 +1,17 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: debug-source
+  namespace: cicd-demo
+spec:
+  steps:
+  - computeResources: {}
+    image: registry.access.redhat.com/ubi8/ubi
+    name: list-files
+    script: 'echo "Listing files in /workspace/source:"
+
+      ls -l /workspace/source
+
+      '
+  workspaces:
+  - name: source
