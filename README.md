@@ -2,7 +2,7 @@
 
 A personal hands-on lab for exploring application delivery and platform security on OpenShift. The repository combines an intentionally vulnerable Flask workload with OpenShift/Kubernetes manifests and examples for CI/CD, GitOps, identity, monitoring, and logging.
 
-> **Lab only:** this repository is not a production-ready reference architecture. The Flask application is deliberately vulnerable. Run it only in an isolated, disposable environment and never expose it to the public internet.
+
 
 ## Project goals
 
