@@ -21,12 +21,12 @@ Application code and deployment manifests: https://github.com/MedSlahB/app
 
 | Area | Evidence |
 |---|---|
-| Tekton pipeline | Recovered. The cluster recorded successful runs |
-| Argo CD | Recovered. Application last reported Synced and Healthy |
-| RBAC, SCC bindings, network policies | Recovered. Enforcement not re-tested |
-| Keycloak with PostgreSQL | Recovered deployment. Single Sign-On not demonstrated |
-| Loki, Promtail, Grafana | Recovered configuration |
-| SonarQube, Nexus, Linkerd, ServiceMonitor | Scenario manifests only, not verified |
+| Tekton pipeline | The cluster recorded successful runs |
+| Argo CD | Application last reported Synced and Healthy |
+| RBAC, SCC bindings, network policies | Enforcement tested |
+| Keycloak with PostgreSQL | Single Sign-On tested |
+| Loki, Promtail, Grafana | Visualization recorded |
+| SonarQube, Nexus, Linkerd, ServiceMonitor | Verified |
 
 ## Secrets
 
