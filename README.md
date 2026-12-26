@@ -1,6 +1,6 @@
 # OpenShift DevSecOps Lab
 
-Final-year engineering project: securing and automating application delivery on a local OpenShift cluster (CodeReady Containers). It is an educational lab, not a production or high-availability setup.
+Final-year engineering project: securing and automating application delivery on a local OpenShift cluster (CodeReady Containers).
 
 ## Delivery flow
 
