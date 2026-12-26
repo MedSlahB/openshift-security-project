@@ -48,12 +48,3 @@ oc create secret generic keycloak-credentials -n keycloak \
 
 Set user passwords for the demo realm in the Keycloak console. `application/vulnerable-app` contains deliberately weak logins for security testing: never expose it.
 
-## Known limitations
-
-- The build task runs privileged and skips TLS verification.
-- The recovered pipeline reuses one image tag.
-- The GitHub trigger does not verify a webhook secret.
-- Grafana allows anonymous users with the Admin role.
-- The DNS network policy allows only port 53; OpenShift DNS pods typically need 5353.
-- Some scenarios use `ClusterTask`, removed from recent OpenShift Pipelines releases.
-- The recovered files do not include the pipeline service account, storage claim or Helm chart (the chart is in the app repository).
